@@ -3,8 +3,10 @@ import ReactDOM from "react-dom/client";
 import { initGlobalErrorHandlers } from "@/shared/utils/globalErrorHandlers";
 import { hydrateScreenCache } from "@/shared/cache/screenCache";
 import { applyStoredTheme } from "@/shared/utils/storedTheme";
+import { initIosRuntime } from "./app/iosShim";
 
 initGlobalErrorHandlers();
+initIosRuntime();
 
 const isOverlay = window.location.hash.startsWith("#/overlay");
 
