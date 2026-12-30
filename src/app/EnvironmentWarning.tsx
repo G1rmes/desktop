@@ -17,6 +17,14 @@ export default function EnvironmentWarning() {
   });
 
   if (typeof window !== "undefined" && window.linerElectron) return null;
+  if (import.meta.env.MODE === "ios") return null;
+  if (
+    typeof window !== "undefined" &&
+    (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } })
+      .Capacitor?.isNativePlatform?.()
+  ) {
+    return null;
+  }
   if (skipped) return null;
 
   const skip = () => {
