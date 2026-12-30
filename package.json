@@ -14,6 +14,8 @@
     "dev": "vite",
     "dev:staging": "vite --mode staging",
     "build": "tsc -b && vite build",
+    "ios:build": "vite build --mode ios",
+    "ios:sync": "pnpm ios:build && npx cap sync ios",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "format": "prettier --write .",
@@ -110,6 +112,8 @@
   },
   "dependencies": {
     "@braccato/parsers": "^0.4.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/pixelify-sans": "^5.3.0",
     "@fontsource-variable/playfair": "^5.3.0",
@@ -143,6 +147,7 @@
   },
   "devDependencies": {
     "@iconify-json/akar-icons": "^1.2.7",
+    "@capacitor/cli": "^7.0.0",
     "@iconify-json/basil": "^1.2.4",
     "@iconify-json/ph": "^1.2.2",
     "@liner/soundcloud": "workspace:*",
